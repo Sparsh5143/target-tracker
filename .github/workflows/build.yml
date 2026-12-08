@@ -17,10 +17,14 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.9
-      - name: Unit tests
-        run: gradle :app:testDebugUnitTest --stacktrace
       - name: Build debug APK
-        run: gradle :app:assembleDebug --stacktrace
+        run: gradle :app:assembleDebug --console=plain 2>&1 | tee build.log; exit ${PIPESTATUS[0]}
+      - name: Unit tests
+        run: gradle :app:testDebugUnitTest --console=plain 2>&1 | tee test.log; exit ${PIPESTATUS[0]}
+      - name: Surface errors as annotations
+        if: failure()
+        run: |
+          cat build.log test.log 2>/dev/null | grep -E "^e: |error:|FAILED|AssertionError|Execution failed|What went wrong|^> " | head -40 | while IFS= read -r l; do echo "::error::${l:0:480}"; done
       - uses: actions/upload-artifact@v4
         with:
           name: target-tracker-debug-apk
