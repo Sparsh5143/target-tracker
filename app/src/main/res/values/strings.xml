@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Target Tracker</string>
+    <string name="widget_description">Days left, % reached, today\'s net and quick log</string>
+</resources>
