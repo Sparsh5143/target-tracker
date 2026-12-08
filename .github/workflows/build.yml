@@ -24,7 +24,7 @@ jobs:
       - name: Surface errors as annotations
         if: failure()
         run: |
-          cat build.log test.log 2>/dev/null | grep -E "^e: |error:|FAILED|AssertionError|Execution failed|What went wrong|^> " | head -40 | while IFS= read -r l; do echo "::error::${l:0:480}"; done
+          cat build.log test.log 2>/dev/null | grep -E -A4 "^e: |error:|^FAILURE|What went wrong|AssertionError|FAILED$" | grep -v "^--$" | head -45 | while IFS= read -r l; do echo "::error::${l:0:480}"; done
       - uses: actions/upload-artifact@v4
         with:
           name: target-tracker-debug-apk
