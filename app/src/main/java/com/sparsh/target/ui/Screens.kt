@@ -140,7 +140,7 @@ fun LedgerScreen(ui: UiState, vm: MainViewModel) {
     val snap = ui.snap
     val heads = snap.heads.associate { it.id to it.name }
     val byDay = snap.entries.groupBy { it.dayEpoch }
-    val days = (byDay.keys + ui.dash.unclosedDays + snap.today).toSortedSet().reversed()
+    val days: List<Long> = (byDay.keys + ui.dash.unclosedDays + snap.today).distinct().sortedDescending()
 
     LazyColumn(verticalArrangement = gap, contentPadding = PaddingValues(bottom = 16.dp)) {
         items(days, key = { it }) { day ->
